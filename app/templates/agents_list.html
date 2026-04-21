@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Agents · Mission Control{% endblock %}
+{% block content %}
+<h1>Agents</h1>
+
+{% if docker_error %}
+<article class="warning">
+  <header><strong>Docker unavailable</strong></header>
+  <p>{{ docker_error }}</p>
+  <p><small>Container status is blank until the docker daemon responds. Memory and task views still work.</small></p>
+</article>
+{% endif %}
+
+{% for s in agents %}
+<article class="agent-card">
+  <header>
+    <span class="status-dot {{ 'on' if s.is_running else 'off' }}"></span>
+    <strong><a href="/agents/{{ s.agent.id }}">{{ s.agent.label }}</a></strong>
+    <small> · {{ s.agent.id }} · <code>{{ s.agent.symlink_path }}</code></small>
+    <small class="right">
+      {% if s.is_running %}{{ s.running_count }} running{% else %}stopped{% endif %}
+    </small>
+  </header>
+  {% if s.containers %}
+  <table>
+    <thead>
+      <tr><th>Container</th><th>Service</th><th>State</th><th>Status</th><th>Image</th></tr>
+    </thead>
+    <tbody>
+    {% for c in s.containers %}
+      <tr>
+        <td><code>{{ c.name }}</code></td>
+        <td>{{ c.compose_service or '—' }}</td>
+        <td><span class="state state-{{ c.state }}">{{ c.state }}</span></td>
+        <td><small>{{ c.status }}</small></td>
+        <td><small>{{ c.image }}</small></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted"><em>no containers found for compose project <code>{{ s.agent.compose_project }}</code></em></p>
+  {% endif %}
+</article>
+{% endfor %}
+
+{% if unowned %}
+<details>
+  <summary>Other containers <small>({{ unowned|length }})</small></summary>
+  <table>
+    <thead>
+      <tr><th>Container</th><th>Compose project</th><th>State</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+    {% for c in unowned %}
+      <tr>
+        <td><code>{{ c.name }}</code></td>
+        <td>{{ c.compose_project or '—' }}</td>
+        <td><span class="state state-{{ c.state }}">{{ c.state }}</span></td>
+        <td><small>{{ c.status }}</small></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</details>
+{% endif %}
+{% endblock %}

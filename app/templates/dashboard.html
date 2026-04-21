@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Mission Control{% endblock %}
+{% block content %}
+<hgroup>
+  <h1>Dashboard</h1>
+  <p>Read-only view of OpenClaw agent state.</p>
+</hgroup>
+
+<div class="grid">
+  <article>
+    <header><strong>Agents</strong></header>
+    <h2>{{ agents_running }}<small> / {{ agents_total }}</small></h2>
+    <p>
+      {% if docker_error %}<mark>docker unavailable</mark>{% else %}running{% endif %}
+      {% for s in agents %}
+        <br>
+        <span class="status-dot {{ 'on' if s.is_running else 'off' }}"></span>
+        <a href="/agents/{{ s.agent.id }}">{{ s.agent.label }}</a>
+        {% if s.running_count > 1 %}<small>· {{ s.running_count }} containers</small>{% endif %}
+      {% endfor %}
+    </p>
+    <a href="/agents" role="button" class="secondary">Status →</a>
+  </article>
+
+  <article>
+    <header><strong>Memory</strong></header>
+    <h2>{{ memory_count }}</h2>
+    <p>
+      entries across {{ project_count }} project{{ '' if project_count == 1 else 's' }}
+      {% if memory_error_count %}<br><mark>{{ memory_error_count }} parse error{{ '' if memory_error_count == 1 else 's' }}</mark>{% endif %}
+    </p>
+    <a href="/memory" role="button" class="secondary">Browse →</a>
+  </article>
+
+  <article>
+    <header><strong>Tasks</strong></header>
+    <h2>{{ task_counts.in_progress }}</h2>
+    <p>
+      in progress
+      · {{ task_counts.todo }} todo
+      · {{ task_counts.done }} done
+    </p>
+    <a href="/tasks" role="button" class="secondary">Open board →</a>
+  </article>
+</div>
+
+<details>
+  <summary>Data sources</summary>
+  <ul>
+    <li><code>{{ paths.projects_dir }}</code></li>
+    <li><code>{{ paths.tasks_file }}</code></li>
+  </ul>
+</details>
+{% endblock %}

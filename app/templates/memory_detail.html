@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ entry.name }} · Memory{% endblock %}
+{% block content %}
+<p><a href="/memory">← all memory</a></p>
+
+<hgroup>
+  <h1>{{ entry.name }}</h1>
+  <p>
+    <span class="type type-{{ entry.type }}">{{ entry.type }}</span>
+    · {{ entry.description }}
+  </p>
+</hgroup>
+
+<details>
+  <summary>Source</summary>
+  <p><code>{{ entry.path }}</code></p>
+</details>
+
+<article class="markdown-body">
+  {{ body_html | safe }}
+</article>
+{% endblock %}

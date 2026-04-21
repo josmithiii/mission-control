@@ -1,0 +1,85 @@
+/* Mission Control — custom styles on top of Pico.css */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.board-column h3 .count {
+  color: var(--pico-muted-color);
+  font-weight: normal;
+  font-size: 0.9em;
+}
+.board-column .task {
+  margin-bottom: 0.5rem;
+  padding: 0.6rem 0.8rem;
+}
+.task .badge {
+  float: right;
+  background: var(--pico-muted-border-color);
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.75em;
+  text-transform: uppercase;
+}
+.task.assignee-user { border-left: 3px solid var(--pico-primary); }
+.task.assignee-claw { border-left: 3px solid #8e44ad; }
+
+.muted { color: var(--pico-muted-color); }
+
+.type {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.75em;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.type-user      { background: #d6eaff; color: #1d4ed8; }
+.type-feedback  { background: #fee2c7; color: #9a3412; }
+.type-project   { background: #d7f4df; color: #166534; }
+.type-reference { background: #ede9fe; color: #6d28d9; }
+.type-index     { background: #f1f5f9; color: #475569; }
+.type-other     { background: #f1f5f9; color: #475569; }
+
+.warning {
+  border-left: 4px solid #f59e0b;
+  background: #fef3c7;
+  color: #78350f;
+}
+.warning code { background: rgba(0,0,0,0.06); }
+
+.status-dot {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  margin-right: 0.25rem;
+  vertical-align: middle;
+}
+.status-dot.on  { background: #16a34a; box-shadow: 0 0 6px rgba(22,163,74,0.6); }
+.status-dot.off { background: #9ca3af; }
+
+.agent-card { margin-bottom: 1rem; }
+.agent-card header .right { float: right; }
+
+.state {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.75em;
+  text-transform: uppercase;
+}
+.state-running  { background: #d1fae5; color: #065f46; }
+.state-exited   { background: #fee2e2; color: #991b1b; }
+.state-paused   { background: #fef3c7; color: #78350f; }
+.state-created  { background: #e0e7ff; color: #3730a3; }
+.state-restarting { background: #fef3c7; color: #78350f; }
+
+.markdown-body pre {
+  background: var(--pico-code-background-color);
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.4rem;
+  overflow-x: auto;
+}
+.markdown-body code { font-size: 0.9em; }

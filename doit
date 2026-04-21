@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Launch Mission Control in dev mode.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+PORT="${MC_PORT:-7830}"
+
+exec uv run uvicorn app.main:app --reload --port "$PORT" "$@"

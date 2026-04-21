@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Tasks · Mission Control{% endblock %}
+{% block content %}
+<h1>Tasks</h1>
+
+{% if not tasks_file_exists %}
+<article>
+  <header><strong>No tasks file yet</strong></header>
+  <p>
+    Create <code>{{ tasks_file }}</code> with a <code>tasks</code> array
+    to populate this board. OpenClaw should write this file as it
+    works; see <a href="/">the dashboard</a> for paths.
+  </p>
+</article>
+{% endif %}
+
+<div class="board">
+  {% for status in status_order %}
+  <section class="board-column">
+    <h3>{{ status.replace('_', ' ').title() }} <span class="count">{{ columns[status]|length }}</span></h3>
+    {% for task in columns[status] %}
+    <article class="task assignee-{{ task.assignee }}">
+      <header>
+        <strong>{{ task.title }}</strong>
+        <small class="badge">{{ task.assignee }}</small>
+      </header>
+      {% if task.project %}<small>project: {{ task.project }}</small><br>{% endif %}
+      {% if task.notes %}<p>{{ task.notes }}</p>{% endif %}
+      {% if task.updated %}<small><em>{{ task.updated }}</em></small>{% endif %}
+    </article>
+    {% else %}
+    <p class="muted"><em>empty</em></p>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

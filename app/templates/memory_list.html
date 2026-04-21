@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Memory · Mission Control{% endblock %}
+{% block content %}
+<h1>Memory</h1>
+<p>{{ total }} entries across {{ groups|length }} project{{ '' if groups|length == 1 else 's' }}.</p>
+
+{% if errors %}
+<article class="warning">
+  <header><strong>{{ errors|length }} memory file{{ '' if errors|length == 1 else 's' }} could not be parsed</strong></header>
+  <p>These files are listed in a project's memory/ dir but don't have the expected <code>name</code>/<code>description</code>/<code>type</code> frontmatter:</p>
+  <ul>
+    {% for err in errors %}
+    <li><code>{{ err.path }}</code> — {{ err.message }}</li>
+    {% endfor %}
+  </ul>
+</article>
+{% endif %}
+
+{% for group in groups %}
+<details {% if loop.first %}open{% endif %}>
+  <summary>
+    <strong>{{ group.display_name }}</strong>
+    <small>· {{ group.entries|length }} entries</small>
+  </summary>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+    {% for entry in group.entries %}
+      <tr>
+        <td>
+          <a href="/memory/{{ entry.project }}/{{ entry.filename }}">
+            {{ entry.name }}
+          </a>
+        </td>
+        <td><span class="type type-{{ entry.type }}">{{ entry.type }}</span></td>
+        <td>{{ entry.description }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</details>
+{% else %}
+<p><em>No memory found. Check <code>MC_CLAUDE_HOME</code>.</em></p>
+{% endfor %}
+{% endblock %}

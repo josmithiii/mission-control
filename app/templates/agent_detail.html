@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}{{ status.agent.label }} · Mission Control{% endblock %}
+{% block content %}
+<hgroup>
+  <h1>
+    <span class="status-dot {{ 'on' if status.is_running else 'off' }}"></span>
+    {{ status.agent.label }}
+  </h1>
+  <p>
+    <code>{{ status.agent.symlink_path }}</code>
+    → <code>{{ status.agent.resolved_path }}</code>
+    · compose project <code>{{ status.agent.compose_project }}</code>
+  </p>
+</hgroup>
+
+<section>
+  <h2>Status</h2>
+  {% if docker_error %}
+    <article class="warning">
+      <header><strong>Docker unavailable</strong></header>
+      <p>{{ docker_error }}</p>
+    </article>
+  {% elif status.containers %}
+    <table>
+      <thead>
+        <tr><th>Container</th><th>Service</th><th>State</th><th>Status</th><th>Image</th><th>Created</th></tr>
+      </thead>
+      <tbody>
+      {% for c in status.containers %}
+        <tr>
+          <td><code>{{ c.name }}</code></td>
+          <td>{{ c.compose_service or '—' }}</td>
+          <td><span class="state state-{{ c.state }}">{{ c.state }}</span></td>
+          <td><small>{{ c.status }}</small></td>
+          <td><small>{{ c.image }}</small></td>
+          <td><small>{{ c.created_at }}</small></td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted"><em>No containers for this agent.</em></p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Tasks <small class="muted">· filtered to {{ status.agent.task_projects|join(', ') }}</small></h2>
+  <div class="board">
+    {% for s in status_order %}
+    <section class="board-column">
+      <h3>{{ s.replace('_', ' ').title() }} <span class="count">{{ task_columns[s]|length }}</span></h3>
+      {% for task in task_columns[s] %}
+      <article class="task assignee-{{ task.assignee }}">
+        <header>
+          <strong>{{ task.title }}</strong>
+          <small class="badge">{{ task.assignee }}</small>
+        </header>
+        {% if task.notes %}<p>{{ task.notes }}</p>{% endif %}
+        {% if task.updated %}<small><em>{{ task.updated }}</em></small>{% endif %}
+      </article>
+      {% else %}
+      <p class="muted"><em>empty</em></p>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Memory <small class="muted">· <code>{{ status.agent.claude_slug }}</code></small></h2>
+  {% if mem_errors %}
+    <article class="warning">
+      <header><strong>{{ mem_errors|length }} parse error{{ '' if mem_errors|length == 1 else 's' }}</strong></header>
+      <ul>
+        {% for err in mem_errors %}
+        <li><code>{{ err.path }}</code> — {{ err.message }}</li>
+        {% endfor %}
+      </ul>
+    </article>
+  {% endif %}
+  {% if mem_entries %}
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Type</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+      {% for e in mem_entries %}
+        <tr>
+          <td><a href="/memory/{{ e.project }}/{{ e.filename }}">{{ e.name }}</a></td>
+          <td><span class="type type-{{ e.type }}">{{ e.type }}</span></td>
+          <td>{{ e.description }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="muted"><em>No memory entries yet. Claude Code writes to <code>~/.claude/projects/{{ status.agent.claude_slug }}/memory/</code>.</em></p>
+  {% endif %}
+</section>
+{% endblock %}
