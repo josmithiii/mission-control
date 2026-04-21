@@ -225,3 +225,9 @@ Planned but not yet created: `app/watcher.py` (lands in v0.3),
   OpenClaw is the only writer so not urgent.
 - **Memory search ranking**: substring match first — do we ever need fuzzy
   or ranked search, or is the corpus small enough forever?
+- **Portability for cloners**: the agent base dir (`~/w`) and the static
+  `KNOWN_AGENTS` list in `app/sources/agents.py` are still opinionated.
+  Likely fix when someone actually clones: an `MC_AGENTS_BASE` env var
+  (default `~/w`) plus an optional `~/.config/mission-control/agents.toml`
+  that replaces the hardcoded registry. Deferred until there's a second
+  user.
