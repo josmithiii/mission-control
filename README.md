@@ -1,6 +1,16 @@
 # Mission Control
 
-Local dashboard for OpenClaw agents. See [PLAN.md](PLAN.md) for design.
+Local dashboard for OpenClaw / Hermes / Pi agents. See [PLAN.md](PLAN.md) for design.
+
+> **Status:** v0.1 working snapshot (April 2026). Read-only against
+> `~/.claude`; portability work is deferred (see PLAN.md open questions).
+
+## Related
+
+- [openclaw](https://github.com/josmithiii/openclaw) — the personal AI
+  assistant framework these agents run on
+- [claude-mem-jos](https://github.com/josmithiii/claude-mem-jos) — the
+  file-based memory whose files this dashboard reads
 
 ## Run
 
